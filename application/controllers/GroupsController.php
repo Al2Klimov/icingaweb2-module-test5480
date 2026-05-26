@@ -6,7 +6,7 @@
 namespace Icinga\Module\Test5480\Controllers;
 
 use GuzzleHttp\Psr7\ServerRequest;
-use Icinga\Module\Test5480\Forms\GroupForm;
+use Icinga\Module\Test5480\Form\GroupForm;
 use ipl\Html\Html;
 use ipl\Web\Compat\CompatController;
 use ipl\Web\Widget\Link;

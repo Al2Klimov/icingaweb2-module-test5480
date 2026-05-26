@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2026 Icinga GmbH <https://icinga.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace Icinga\Module\Test5480\Forms;
+namespace Icinga\Module\Test5480\Form;
 
 use Icinga\Web\Form\ConfigSectionForm;
 
