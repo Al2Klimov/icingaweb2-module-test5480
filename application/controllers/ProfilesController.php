@@ -8,7 +8,6 @@ namespace Icinga\Module\Test5480\Controllers;
 use GuzzleHttp\Psr7\ServerRequest;
 use Icinga\Module\Test5480\Forms\ProfileForm;
 use ipl\Html\Html;
-use ipl\Html\HtmlElement;
 use ipl\Web\Compat\CompatController;
 use ipl\Web\Widget\Link;
 use ipl\Web\Url;
@@ -28,7 +27,7 @@ class ProfilesController extends CompatController
 
         $items = [];
         foreach ($config as $section => $_data) {
-            $items[] = new HtmlElement(
+            $items[] = Html::tag(
                 'li',
                 null,
                 new Link($section, Url::fromPath('test5480/profiles/edit', ['name' => $section]))
@@ -36,7 +35,7 @@ class ProfilesController extends CompatController
         }
 
         if (empty($items)) {
-            $items[] = new HtmlElement('li', null, 'No profiles yet.');
+            $items[] = Html::tag('li', null, 'No profiles yet.');
         }
 
         $this->addContent(Html::tag('ul', null, $items));

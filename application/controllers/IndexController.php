@@ -6,7 +6,6 @@
 namespace Icinga\Module\Test5480\Controllers;
 
 use ipl\Html\Html;
-use ipl\Html\HtmlElement;
 use ipl\Web\Compat\CompatController;
 use ipl\Web\Widget\Link;
 use ipl\Web\Url;
@@ -23,7 +22,7 @@ class IndexController extends CompatController
 
         $items = [];
         foreach ($demos as $path => $label) {
-            $items[] = new HtmlElement('li', null, new Link($label, Url::fromPath($path)));
+            $items[] = Html::tag('li', null, new Link($label, Url::fromPath($path)));
         }
 
         $this->addContent(Html::tag('ul', null, $items));
