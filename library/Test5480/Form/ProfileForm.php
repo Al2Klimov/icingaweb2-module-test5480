@@ -36,7 +36,5 @@ class ProfileForm extends ConfigSectionForm
                 'fr' => 'Français',
             ],
         ]);
-
-        $this->addButtonElements();
     }
 }

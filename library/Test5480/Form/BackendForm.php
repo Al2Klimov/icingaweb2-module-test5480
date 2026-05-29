@@ -43,7 +43,5 @@ class BackendForm extends ConfigSectionForm
             'label'       => $this->translate('Password'),
             'renderPassword' => true,
         ]);
-
-        $this->addButtonElements();
     }
 }

@@ -28,7 +28,5 @@ class GroupForm extends ConfigSectionForm
             'label'       => $this->translate('Parent Group'),
             'description' => $this->translate('Name of the parent group, if any'),
         ]);
-
-        $this->addButtonElements();
     }
 }
