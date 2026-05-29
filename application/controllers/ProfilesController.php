@@ -45,7 +45,7 @@ class ProfilesController extends CompatController
     public function createAction(): void
     {
         $form = new ProfileForm($this->Config('profiles'));
-        $form->handleRequest(ServerRequest::fromGlobals());
+        $form->setCsrfCounterMeasureId('42')->handleRequest(ServerRequest::fromGlobals());
         $this->addContent($form);
     }
 
@@ -63,7 +63,7 @@ class ProfilesController extends CompatController
             $this->redirectNow(Url::fromPath('test5480/profiles/edit', ['name' => $newName]));
         });
 
-        $form->handleRequest(ServerRequest::fromGlobals());
+        $form->setCsrfCounterMeasureId('42')->handleRequest(ServerRequest::fromGlobals());
         $this->addContent($form);
     }
 }

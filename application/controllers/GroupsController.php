@@ -45,7 +45,7 @@ class GroupsController extends CompatController
     public function createAction(): void
     {
         $form = new GroupForm($this->Config('groups'));
-        $form->handleRequest(ServerRequest::fromGlobals());
+        $form->setCsrfCounterMeasureId('42')->handleRequest(ServerRequest::fromGlobals());
         $this->addContent($form);
     }
 
@@ -62,7 +62,7 @@ class GroupsController extends CompatController
             $this->redirectNow(Url::fromPath('test5480/groups/edit', ['name' => $newName]));
         });
 
-        $form->handleRequest(ServerRequest::fromGlobals());
+        $form->setCsrfCounterMeasureId('42')->handleRequest(ServerRequest::fromGlobals());
         $this->addContent($form);
     }
 }

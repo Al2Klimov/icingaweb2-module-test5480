@@ -45,7 +45,7 @@ class BackendsController extends CompatController
     public function createAction(): void
     {
         $form = new BackendForm($this->Config('backends'));
-        $form->handleRequest(ServerRequest::fromGlobals());
+        $form->setCsrfCounterMeasureId('42')->handleRequest(ServerRequest::fromGlobals());
         $this->addContent($form);
     }
 
@@ -61,7 +61,7 @@ class BackendsController extends CompatController
             $this->redirectNow('test5480/backends');
         });
 
-        $form->handleRequest(ServerRequest::fromGlobals());
+        $form->setCsrfCounterMeasureId('42')->handleRequest(ServerRequest::fromGlobals());
         $this->addContent($form);
     }
 }
